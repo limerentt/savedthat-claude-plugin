@@ -74,12 +74,13 @@ Support: hello@savedthat.app
 
 ## Manual install
 
-    /plugin marketplace add limerentt/savedthat-claude-plugin
-    /plugin install savedthat
+    /plugin install savedthat --marketplace limerentt/savedthat-claude-plugin
 
 ## Repository layout
 
     .claude-plugin/plugin.json     plugin manifest
+    .claude-plugin/marketplace.json  single-plugin marketplace for one-step install
+    .claude-plugin/icon.png        listing icon
     .mcp.json                      remote MCP server definition
     SETUP.md                       connection guide Claude follows after install
     skills/search-saved-videos/    how to find a moment in a saved library

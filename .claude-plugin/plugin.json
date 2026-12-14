@@ -1,6 +1,6 @@
 {
   "name": "savedthat",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Search the videos you saved from YouTube, Instagram Reels and TikTok by what was said in them, and pull the exact moment back out.",
   "author": {
     "name": "Polev Digital FZ-LLC",
@@ -19,5 +19,10 @@
     "tiktok",
     "notes"
   ],
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://savedthat.app/mcp",
+  "supportUrl": "https://savedthat.app/support",
+  "privacyPolicyUrl": "https://savedthat.app/privacy",
+  "termsOfServiceUrl": "https://savedthat.app/terms"
 }

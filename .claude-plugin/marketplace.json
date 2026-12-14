@@ -1,0 +1,15 @@
+{
+  "name": "savedthat",
+  "owner": {
+    "name": "Polev Digital FZ-LLC",
+    "email": "hello@savedthat.app"
+  },
+  "plugins": [
+    {
+      "name": "savedthat",
+      "source": "./",
+      "description": "Search the videos you saved from YouTube, Instagram Reels and TikTok by what was said in them, and pull the exact moment back out."
+    }
+  ],
+  "description": "SavedThat: search the videos you saved by what was said in them."
+}
