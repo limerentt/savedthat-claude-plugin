@@ -3,35 +3,70 @@
 Search the videos you saved from YouTube, YouTube Shorts, Instagram Reels and
 TikTok by what was actually said in them, and pull the exact moment back out.
 
-SavedThat (https://savedthat.app) transcribes every video you save and indexes
-it for semantic search, so "the reel about proofing dough overnight" finds the
-video and the timestamp, even when you cannot remember the title or who posted
-it. Queries work across languages.
+SavedThat (https://savedthat.app) is a personal library: you save a video, it is
+transcribed for you, and you can later find "the reel about proofing dough
+overnight" by meaning, even when you cannot remember the title or who posted it.
+Queries work across languages.
 
 ## What this plugin installs
 
 | Component | What it is |
 |---|---|
 | `savedthat` MCP server | Remote HTTP server at `https://savedthat.app/api/mcp`. No account needed. Tools: `get_product_info`, `get_public_transcript`. |
-| `savedthat-library` MCP server | Remote HTTP server at `https://savedthat.app/api/mcp/me`. Signs you in with your SavedThat account (OAuth 2.1) and searches your own saved videos. Tools: `search_my_library`, `get_moment`, `list_my_saves`, `get_my_transcript`. |
-| `search-saved-videos` skill | Teaches Claude how to go from a half-remembered detail to the exact moment: search, let you pick the video, then pull a focused transcript window. |
+| `savedthat-library` MCP server | Remote HTTP server at `https://savedthat.app/api/mcp/me`. Signs you in with your SavedThat account (OAuth 2.1) and works with your own library. |
+| `search-saved-videos` skill | Teaches Claude how to go from a half-remembered detail to the exact moment: search, let you pick the video, then read a focused transcript window. |
 | `SETUP.md` | Connects the servers, including the optional personal-library server. |
+
+### Tools of the personal-library server
+
+| Tool | What it returns or does | Writes? |
+|---|---|---|
+| `search_my_library` | Videos from your own library that match a topic, each with one matching quote, a timestamp and a link | No |
+| `get_moment` | A transcript window around one moment of a video you saved (about 2 minutes by default) | No |
+| `list_my_saves` | Your saved videos, newest first | No |
+| `get_my_transcript` | The transcript of one video you saved | No |
+| `get_my_queue` | Videos you sent from the SavedThat app with "Send to" | No |
+| `mark_queue_done` | Closes one entry of that queue | Yes, your queue only |
+| `save_videos` | Adds video links you give it to your own library | Yes, your library only |
+| `show_creators` | The list of creator libraries | No |
+| `search_creator_videos` | Short quotes from a creator's videos, each with a timestamp and a link to the original | No |
+| `get_creator_moment` | About 90 seconds of transcript around one moment of a creator's video, with a link to that second | No |
+| `show_plans` | SavedThat's plan and a link to subscribe; charges nothing itself | No |
 
 The library server asks you to sign in the first time Claude calls it. If you
 skip the sign-in, the public server still works; `SETUP.md` walks through
 connecting the library later.
 
-## Permissions and data
+## Content and rights
 
-Every tool is read-only. Nothing in this plugin can add, change or delete a
-video, a transcript or an account.
+SavedThat does not crawl YouTube, Instagram or TikTok and does not offer any
+platform's catalogue.
 
-- The public server reads SavedThat's public transcript index. It returns an
-  excerpt of a transcript, never the whole third-party text, and never anything
-  under a takedown.
-- The personal server reads only the library of the account that signed in:
-  saved video links, titles and their transcripts. It writes nothing.
+- **Only what a person chooses to save is processed.** A signed-in user saves
+  a link (from the share sheet, the web or `save_videos`) or imports the saves
+  of their own account. SavedThat then prepares a transcript of that video so
+  that this person can find a moment in it again.
+- **Personal content stays personal.** The library tools read only the library
+  of the account that signed in. Nobody else can see which videos a person
+  saved, and their library is never published.
+- **Rights stay with the creators.** SavedThat grants no license to anyone's
+  videos or words. Every result points back to the original video on its own
+  platform, at the second it comes from.
+- **Third-party text outside your library is returned only as excerpts.**
+  `get_public_transcript` returns the opening excerpt of a transcript.
+  `search_creator_videos` returns one quote per video and
+  `get_creator_moment` about 90 seconds, each with a link to the original. No
+  tool returns the whole transcript of a video that is not in your own library.
+- **Takedown.** Creators and rights holders can ask for removal at
+  https://savedthat.app/dmca or hello@savedthat.app. Removed content is not
+  returned by any tool and disappears from every public page.
+
+## Data
+
 - No conversation content is stored by either server.
+- The public server reads SavedThat's public transcript index only.
+- The library server reads and writes only the signed-in account's own library
+  and queue. It cannot delete videos, transcripts or accounts.
 
 Privacy policy: https://savedthat.app/privacy
 Terms: https://savedthat.app/terms
