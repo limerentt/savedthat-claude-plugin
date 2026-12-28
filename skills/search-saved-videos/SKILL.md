@@ -55,6 +55,5 @@ tool result says which, and `list_my_saves` shows what is actually in there.
   https://savedthat.app/settings/import.
 - It cannot download video or audio, and it is not a way to transcribe an
   arbitrary file.
-- Public transcripts come back as excerpts. The full text of a video is
-  available to the signed-in user who saved it, in the app or through the
-  personal server.
+- Public transcripts come back as excerpts. The tools return the
+  full text only for a video in the signed-in user's own library.

@@ -39,16 +39,19 @@ connecting the library later.
 
 ## Content and rights
 
-SavedThat does not crawl YouTube, Instagram or TikTok and does not offer any
-platform's catalogue.
+No tool in this plugin searches or browses YouTube, Instagram or TikTok.
 
-- **Only what a person chooses to save is processed.** A signed-in user saves
-  a link (from the share sheet, the web or `save_videos`) or imports the saves
-  of their own account. SavedThat then prepares a transcript of that video so
-  that this person can find a moment in it again.
-- **Personal content stays personal.** The library tools read only the library
-  of the account that signed in. Nobody else can see which videos a person
-  saved, and their library is never published.
+- **Your library holds what you chose.** You add links (from the share sheet,
+  the web or `save_videos`) or import the saves of your own account, and
+  SavedThat prepares a transcript so you can find a moment again.
+- **Creator libraries are chosen by us.** They are public YouTube videos of
+  selected channels, transcribed by SavedThat from their captions. They are
+  kept apart from your library and returned only as short excerpts with a link
+  to the original. They are not offered in ChatGPT.
+- **Only you can see what you saved.** The library tools read only the library
+  of the account that signed in. The videos themselves are public: a preview of
+  a transcript can also be on a public savedthat.app page, and signed-in users
+  can read the whole text there. Those pages never say who saved a video.
 - **Rights stay with the creators.** SavedThat grants no license to anyone's
   videos or words. Every result points back to the original video on its own
   platform, at the second it comes from.
