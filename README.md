@@ -66,7 +66,10 @@ No tool in this plugin searches or browses YouTube, Instagram or TikTok.
 
 ## Data
 
-- No conversation content is stored by either server.
+- The servers receive only the requests Claude sends to them, never the rest of
+  your conversation. When you are signed in, a record of each request is kept
+  with your account: the tool, the time, the assistant, the search text or the
+  video link, and the size of the answer. It is deleted with your account.
 - The public server reads SavedThat's public transcript index only.
 - The library server reads and writes only the signed-in account's own library
   and queue. It cannot delete videos, transcripts or accounts.
