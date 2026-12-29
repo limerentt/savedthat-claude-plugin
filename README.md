@@ -49,9 +49,10 @@ No tool in this plugin searches or browses YouTube, Instagram or TikTok.
   kept apart from your library and returned only as short excerpts with a link
   to the original. They are not offered in ChatGPT.
 - **Only you can see what you saved.** The library tools read only the library
-  of the account that signed in. The videos themselves are public: a preview of
-  a transcript can also be on a public savedthat.app page, and signed-in users
-  can read the whole text there. Those pages never say who saved a video.
+  of the account that signed in. The videos themselves are public: a
+  transcript can also be on a public savedthat.app page, all of it for a short
+  video, the opening part for a longer one, and signed-in users can read the
+  whole text there. Those pages never say who saved a video.
 - **Rights stay with the creators.** SavedThat grants no license to anyone's
   videos or words. Every result points back to the original video on its own
   platform, at the second it comes from.
