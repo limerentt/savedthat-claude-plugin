@@ -21,14 +21,20 @@ the product and the public transcript index:
   URL that SavedThat has already processed, plus the link to its public page.
 
 The bundled `savedthat-library` server (`https://savedthat.app/api/mcp/me`,
-sign-in on first use, see SETUP.md) adds four more tools, and those are the ones
-worth reaching for first whenever the question is about the user's own saves:
+sign-in on first use, see SETUP.md) works with the user's own library. Reach for
+these first whenever the question is about the user's own saves:
 
 - `search_my_library` - returns up to 5 distinct candidate videos, each with its
   best moment, a quote and a timestamp.
 - `get_moment` - a focused transcript window around one timestamp.
 - `list_my_saves` - recent saves, for browsing.
 - `get_my_transcript` - the whole transcript, when the user asks for all of it.
+- `save_videos` - adds video links the user gives you to their library. Each new
+  video uses one of their saves, so save only what they asked to save.
+
+It also has the queue of videos sent from the app (`get_my_queue`,
+`mark_queue_done`), creator libraries (`show_creators`, `search_creator_videos`,
+`get_creator_moment`) and the plan (`show_plans`).
 
 ## How to answer a "where did I see that" question
 
@@ -48,11 +54,9 @@ tool result says which, and `list_my_saves` shows what is actually in there.
 
 ## What this plugin cannot do
 
-- It cannot add, import or delete videos, and it cannot link an Instagram,
-  TikTok or YouTube account. Saving happens in SavedThat itself: paste a link at
-  https://savedthat.app/library, use the browser extension, share to the app
-  from a phone share sheet, or bulk import at
-  https://savedthat.app/settings/import.
+- It cannot delete videos, and it cannot link an Instagram, TikTok or YouTube
+  account or read what is saved there. To bring many saves at once the user
+  pastes the links or imports them at https://savedthat.app/settings/import.
 - It cannot download video or audio, and it is not a way to transcribe an
   arbitrary file.
 - Public transcripts come back as excerpts. The tools return the

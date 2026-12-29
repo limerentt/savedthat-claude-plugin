@@ -32,8 +32,8 @@ first time a tool on it is called; if the prompt was dismissed, run the
 plugin's MCP authentication again (`/mcp` in Claude Code) or, in Claude apps
 that support remote connectors, add the same URL as a custom connector. Sign in with the SavedThat
 account whose library should be searchable. After authorising, `tools/list`
-gains `search_my_library`, `get_moment`, `list_my_saves` and
-`get_my_transcript`.
+gains the library tools: `search_my_library`, `get_moment`, `list_my_saves`,
+`get_my_transcript`, `save_videos` and the others listed in README.md.
 
 Always use the apex host `savedthat.app`. The `www` host answers with a 308
 redirect, and the redirect drops the Authorization header, which shows up as a
