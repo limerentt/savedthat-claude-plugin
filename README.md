@@ -52,8 +52,8 @@ so and gives a link.
   account that signed in. The videos themselves are public, and SavedThat keeps
   one transcript and one set of notes per video for everyone who saved it. A
   transcript can also be on a public savedthat.app page, outside this plugin:
-  all of it for a short video, the opening part for a longer one. Those pages
-  never say who saved a video.
+  all of it for a short video, the opening part for a longer one, and signed-in
+  users can read the whole text there. Those pages never say who saved a video.
 - **Rights stay with the creators.** SavedThat grants no license to anyone's
   videos or words. Every result links back to the video.
 - **Takedown.** Creators and rights holders can ask for removal at
