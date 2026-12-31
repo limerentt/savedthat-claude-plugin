@@ -1,12 +1,8 @@
 {
   "mcpServers": {
-    "savedthat": {
-      "type": "http",
-      "url": "https://savedthat.app/api/mcp"
-    },
     "savedthat-library": {
       "type": "http",
-      "url": "https://savedthat.app/api/mcp/me"
+      "url": "https://savedthat.app/api/mcp/library"
     }
   }
 }

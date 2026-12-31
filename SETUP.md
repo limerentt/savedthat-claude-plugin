@@ -1,57 +1,48 @@
 ---
 name: setup-savedthat
-description: Connect the SavedThat MCP servers. Use when the SavedThat plugin has just been installed, when its tools are missing, or when the user wants Claude to search their own saved videos rather than only public ones.
+description: Connect the SavedThat MCP server. Use when the SavedThat plugin has just been installed, when its tools are missing, or when the user wants Claude to work with the videos they saved.
 ---
 
 # Setting up SavedThat
 
-The plugin ships with two servers: the public one works with no account, the
-library one (`savedthat-library`) asks for a SavedThat sign-in on first use.
-Walk the user through whichever they are missing.
+The plugin ships with one server, `savedthat-library`. It works with the user's
+own library and asks for a SavedThat sign-in on first use.
 
-## 1. The bundled public server (no account needed)
+## 1. Sign in
 
-`.mcp.json` registers `savedthat` at `https://savedthat.app/api/mcp`. It needs
-no login and no key. Confirm it is live by calling `get_product_info`; a healthy
-server returns a product overview naming the supported platforms.
+`.mcp.json` registers the server at:
 
-If the tools are missing after install, check that the MCP server is enabled for
-this project, then retry. The endpoint speaks Streamable HTTP JSON-RPC and
-answers `GET` with 405 by design, so a browser check showing "405" means the
-server is up, not broken.
-
-## 2. The personal library server (optional, recommended)
-
-Searching the user's OWN saves uses the authenticated server, registered in
-`.mcp.json` as `savedthat-library`:
-
-    https://savedthat.app/api/mcp/me
+    https://savedthat.app/api/mcp/library
 
 It uses OAuth 2.1. Claude Code and Cowork prompt for the browser sign-in the
-first time a tool on it is called; if the prompt was dismissed, run the
-plugin's MCP authentication again (`/mcp` in Claude Code) or, in Claude apps
-that support remote connectors, add the same URL as a custom connector. Sign in with the SavedThat
-account whose library should be searchable. After authorising, `tools/list`
-gains the library tools: `search_my_library`, `get_moment`, `list_my_saves`,
-`get_my_transcript`, `save_videos` and the others listed in README.md.
+first time a tool on it is called; if the prompt was dismissed, run the plugin's
+MCP authentication again (`/mcp` in Claude Code). The user signs in with the
+SavedThat account whose library should be searchable. Someone without an account
+can create one on the same page.
+
+After authorising, `tools/list` shows `search_my_library`, `get_video_notes`,
+`get_moment`, `list_my_saves`, `save_videos` and the others listed in README.md.
 
 Always use the apex host `savedthat.app`. The `www` host answers with a 308
 redirect, and the redirect drops the Authorization header, which shows up as a
 connector that authorises and then behaves as if it never did.
 
-## 3. Check it works
+## 2. Check it works
 
 Ask for something the user knows they saved, for example "find the video where
 someone explained Stripe webhooks". A working setup returns candidate videos
-with quotes and timestamps. An empty library returns a message saying so and
-pointing at where videos are added.
+with a short quote and a timestamp each. An empty library returns a message
+saying so and how videos are added.
 
 ## Troubleshooting
 
+- **The tools are missing**: check that the MCP server is enabled for this
+  project. The endpoint speaks Streamable HTTP JSON-RPC and answers `GET` with
+  405 by design, so a browser showing "405" means the server is up.
 - **No results, ever**: the account signed in through OAuth may not be the one
   holding the saves. Call `list_my_saves`; an empty list means an empty library.
 - **Authorisation loops**: confirm the URL is the apex host and ends in
-  `/api/mcp/me`.
-- **"Start your SavedThat trial" on every call**: that account is paywalled.
-  Sign in to https://savedthat.app and check the plan.
+  `/api/mcp/library`.
+- **An answer says a limit is used up**: that account is on the free plan. The
+  message says when the next answer is available and links to the plan.
 - Anything else: hello@savedthat.app.
